@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24614A">
+<meta name="description" content="누리담 매장 점검 — 휴대폰 안에만 저장되는 점검 앱">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매장 점검">
+<title>누리담 매장 점검</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b>누리담 매장 점검</b>
+  <button id="btn-install" class="install" hidden>홈 화면에 설치</button>
+</header>
+
+<main>
+  <!-- 점검 -->
+  <section id="tab-check" class="tab">
+    <div class="card form">
+      <label>점검자 <input id="f-inspector" list="sv-list" autocomplete="name" placeholder="이름"></label>
+      <datalist id="sv-list"></datalist>
+      <label>점검일 <input id="f-date" type="date"></label>
+      <label class="store">매장
+        <input id="f-store-q" placeholder="매장명 · 코드로 찾기 (예: 잠실)" autocomplete="off">
+      </label>
+      <ul id="store-hits" class="hits" hidden></ul>
+      <div id="store-picked" class="picked" hidden></div>
+    </div>
+
+    <div class="sticky" id="status">
+      <div class="bar"><i id="prog-bar"></i></div>
+      <div class="nums"><span id="prog">0/36</span><span id="live-score">점수 —</span><span id="live-crit"></span></div>
+    </div>
+
+    <div id="areas"></div>
+
+    <div class="card save">
+      <ul id="problems" class="problems" hidden></ul>
+      <button id="btn-save" class="primary big">점검 저장</button>
+      <button id="btn-reset" class="ghost">새 점검으로 비우기</button>
+      <p class="hint">입력하는 즉시 이 휴대폰에 임시 저장됩니다. 화면이 꺼져도 이어서 할 수 있습니다.</p>
+    </div>
+    <p id="offline-state" class="offline">오프라인 준비 중…</p>
+  </section>
+
+  <!-- 기록 -->
+  <section id="tab-records" class="tab" hidden>
+    <div id="records"></div>
+  </section>
+
+  <!-- 현황 -->
+  <section id="tab-stats" class="tab" hidden>
+    <div class="seg" id="period">
+      <button data-p="28" class="on">최근 4주</button><button data-p="56">최근 8주</button><button data-p="0">전체</button>
+    </div>
+    <div id="stats"></div>
+  </section>
+
+  <!-- 내보내기 -->
+  <section id="tab-export" class="tab" hidden>
+    <div class="card">
+      <h2>CSV 내보내기</h2>
+      <p class="hint">점검이력_2026Q3.csv와 같은 13개 열 · 같은 정렬 · UTF-8(BOM)이라 엑셀에서 한글이 깨지지 않고, 지난 파일 뒤에 그대로 이어 붙습니다. 예시 데이터는 빠집니다.</p>
+      <div class="range">
+        <label>시작일 <input id="x-from" type="date"></label>
+        <label>종료일 <input id="x-to" type="date"></label>
+      </div>
+      <p class="hint">비우면 전체입니다. 이어 붙일 때는 지난번에 내보낸 다음 날부터 고르세요.</p>
+      <p id="x-count" class="count"></p>
+      <button id="x-items" class="primary big">항목별 CSV (점검 1건 = 36행)</button>
+      <button id="x-summary" class="big">요약 CSV (점검 1건 = 1행)</button>
+      <button id="x-share" class="ghost" hidden>항목별 CSV 공유하기 (카카오톡 · 메일)</button>
+      <p id="x-msg" class="msg"></p>
+    </div>
+    <div class="card">
+      <h2>이 휴대폰에 있는 기록</h2>
+      <p class="hint">기록과 사진은 이 휴대폰 브라우저 안에만 있습니다. 브라우저 데이터를 지우거나 휴대폰을 잃어버리면 사라지니 점검한 날 CSV를 내보내세요. 사진은 CSV에 담기지 않고 장수만 기록됩니다.</p>
+      <p id="x-store" class="hint"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-t="check" class="on"><span>✓</span>점검</button>
+  <button data-t="records"><span>☰</span>기록</button>
+  <button data-t="stats"><span>▦</span>현황</button>
+  <button data-t="export"><span>⇩</span>내보내기</button>
+</nav>
+
+<dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="big">닫기</button></form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script src="db.js"></script>
+<script src="sample.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
